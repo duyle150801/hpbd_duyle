@@ -1,0 +1,157 @@
+html, body {
+  margin: 0; padding: 0;
+  background: black;
+  overflow: hidden;
+  height: 100vh;
+}
+canvas {
+  display: block;
+  background: black;
+}
+
+html, body {
+  overflow: hidden;
+  height: 100%;
+}
+#heartGroup {
+  overflow: hidden;
+}
+
+#birthdayImage {
+  animation: pulse 2s infinite;
+  max-width: 80vw;
+  max-height: 70vh;
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+@keyframes pulse {
+  0% { transform: translate(-50%, -50%) scale(1); }
+  50% { transform: translate(-50%, -50%) scale(1.05); }
+  100% { transform: translate(-50%, -50%) scale(1); }
+}
+
+html, body {
+  overflow: hidden;
+  height: 100%;
+}
+#heartGroup {
+  overflow: hidden;
+}
+/* Tim bay */
+.sticker-heart {
+  transition: transform 1.8s ease-out, opacity 2s ease-out;
+}
+
+/* ====== PIN UI (đã có) ====== */
+#enterBtn:hover, #keypad button:hover {
+  background: #e0e0e0 !important;
+  transform: scale(1.05);
+  transition: all 0.2s ease;
+}
+
+#keypad button {
+  padding: 10px;
+  font-size: 20px;
+  border: none;
+  background: #fff;
+  color: #000;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+#keypad button:hover {
+  background: #e0e0e0;
+  transform: scale(1.05);
+}
+
+#enterBtn {
+  margin-top: 10px;
+}
+
+#enterBtn:hover {
+  background: #ff4785 !important;
+  transform: scale(1.02);
+}
+
+/* Bố cục keypad */
+#keypad {
+  display: grid;
+  grid-template-columns: repeat(3, 60px);
+  gap: 10px;
+  width: fit-content;
+  margin: 0 auto;
+}
+
+#pinInput:focus {
+  border-color: #FFD700;
+  box-shadow: 0 0 5px rgba(255, 215, 0, 0.5);
+}
+
+/* ========= RESPONSIVE ========= */
+@media (max-width: 768px) {
+  #birthdayImage {
+    width: 70vw !important;
+    max-height: 55vh;
+  }
+
+  #infoBox div {
+    font-size: 5.5vw !important;
+  }
+
+  .photo {
+    width: 50px !important;
+    height: 50px !important;
+  }
+
+  #poemBox, #wishBox {
+    width: 90vw !important;
+    font-size: 14px !important;
+    padding: 15px !important;
+  }
+
+  #pinOverlay > div {
+    flex-direction: column;
+    padding: 20px;
+  }
+
+  #pinOverlay > div > div:first-child {
+    width: 100px;
+    margin-right: 0;
+    margin-bottom: 20px;
+  }
+
+  #keypad {
+    grid-template-columns: repeat(3, 50px) !important;
+    gap: 8px;
+  }
+
+  #keypad button {
+    width: 50px !important;
+    height: 50px !important;
+    font-size: 18px !important;
+  }
+
+  #pinInput, #enterBtn {
+    width: calc(3 * (50px + 8px) - 8px) !important;
+    font-size: 18px !important;
+  }
+}
+
+.sticker-shooter {
+  position: absolute;
+  z-index: 9999;
+  pointer-events: none;
+  transition: all 0.3s ease-out;
+}
+
+.sticker-heart {
+  position: absolute;
+  z-index: 2000;
+  pointer-events: none;
+  transition: transform 1.8s cubic-bezier(0.2, 0.8, 0.2, 1), opacity 1.8s ease-out;
+  will-change: transform, opacity;
+}

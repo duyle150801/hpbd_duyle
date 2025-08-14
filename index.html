@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Happy BirthDay To Duy Lê</title>
+  <link rel="stylesheet" href="./style/style.css">
+  <style>
+    .photo {
+      position: absolute;
+      width: 50px;
+      height: 50px;
+      opacity: 0;
+      transform: scale(0.5);
+      transition: all 3s ease-out;
+    }
+    .photo.show {
+      opacity: 1;
+      transform: scale(1);
+    }
+    .sticker-heart {
+      pointer-events: none;
+      user-select: none;
+    }
+  </style>
+</head>
+<body>
+  <!-- PIN Overlay -->
+  <div id="pinOverlay" style="
+    position: fixed;
+    top: 0; left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: rgba(0, 0, 0, 0.85);
+    z-index: 9999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  ">
+    <div style="
+      background: rgba(255, 255, 255, 0.1);
+      border: 2px solid #FF69B4;
+      border-radius: 15px;
+      padding: 30px;
+      display: flex;
+      max-width: 800px;
+      width: 90%;
+      box-shadow: 0 0 25px rgba(255, 105, 180, 0.3);
+    ">
+      <!-- Hình gợi ý -->
+      <div style="width: 200px; margin-right: 30px; display: flex; align-items: center;">
+        <img src="./style/avatar.jpg" alt="Hint Image" style="
+          width: 100%;
+          border-radius: 10px;
+          border: 2px solid white;
+        ">
+      </div>
+
+      <!-- Nhập PIN -->
+      <div style="flex: 1; display: flex; flex-direction: column; align-items: center; text-align: center;">
+        <div style="font-size: 20px; margin-bottom: 10px; color: white;">🔒 Nhập ngày sinh của bạn</div>
+        <div style="font-size: 14px; margin-bottom: 15px; color: #FF69B4; font-style: italic;">
+          Hint: Ngày sinh của Duy Lê (ddmm)
+        </div>
+        <input id="pinInput" type="password" maxlength="4" style="
+          font-size: 24px;
+          padding: 12px;
+          width: 200px;
+          text-align: center;
+          border: 2px solid #FF69B4;
+          border-radius: 8px;
+          background: rgba(255, 255, 255, 0.9);
+          margin-bottom: 15px;
+          outline: none;
+          transition: border-color 0.3s ease;
+        ">
+        <div id="keypad" style="display: grid; text-align: center; grid-template-columns: repeat(3, 60px); gap: 10px;">
+          <button data-value="1" style="width: 60px; height: 60px; border-radius: 50%;">1</button>
+          <button data-value="2" style="width: 60px; height: 60px; border-radius: 50%;">2</button>
+          <button data-value="3" style="width: 60px; height: 60px; border-radius: 50%;">3</button>
+          <button data-value="4" style="width: 60px; height: 60px; border-radius: 50%;">4</button>
+          <button data-value="5" style="width: 60px; height: 60px; border-radius: 50%;">5</button>
+          <button data-value="6" style="width: 60px; height: 60px; border-radius: 50%;">6</button>
+          <button data-value="7" style="width: 60px; height: 60px; border-radius: 50%;">7</button>
+          <button data-value="8" style="width: 60px; height: 60px; border-radius: 50%;">8</button>
+          <button data-value="9" style="width: 60px; height: 60px; border-radius: 50%;">9</button>
+          <button data-value="*" style="width: 60px; height: 60px; border-radius: 50%;">*</button>
+          <button data-value="0" style="width: 60px; height: 60px; border-radius: 50%;">0</button>
+          <button data-value="#" style="width: 60px; height: 60px; border-radius: 50%;">#</button>
+        </div>
+        <button id="enterBtn" style="
+          grid-column: span 3;
+          width: calc(3 * (60px + 10px) - 10px);
+          max-width: 100%;
+          margin-top: 10px;
+          padding: 10px;
+          font-size: 18px;
+          background: #FF69B4;
+          color: white;
+          border: none;
+          border-radius: 8px;
+          cursor: pointer;
+          box-sizing: border-box;
+        ">Enter</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Canvas -->
+  <canvas id="matrixCanvas"></canvas>
+
+  <!-- Avatar -->
+  <img id="birthdayImage" src="./style/avatar1.jpg" alt="Gia Bảo" style="
+    display: none;
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 60vw;
+    max-width: 300px;
+    border-radius: 18px;
+    border: 3px solid white;
+    z-index: 10;
+    box-shadow: 0 0 20px rgba(255, 255, 255, 0.5);
+  ">
+
+  <!-- Nhạc -->
+  <audio id="bgm" loop>
+    <source src="./style/happybirthday.mp3" type="audio/mpeg">
+  </audio>
+  <button onclick="toggleMusic()" style="
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    z-index: 999;
+    padding: 10px 16px;
+    background: rgba(255, 255, 255, 0.25);
+    color: white;
+    border: 1px solid white;
+    border-radius: 8px;
+    font-size: 16px;
+    font-family: monospace;
+    cursor: pointer;
+  ">🎵 Nhạc</button>
+
+  <!-- JS -->
+  <script src="./style/script.js" defer></script>
+</body>
+</html>
